@@ -1,44 +1,47 @@
 import 'package:flutter/material.dart';
-class PLAYNIX_BAR extends StatelessWidget {
+
+class PLAYNIX_BAR extends StatelessWidget
+    implements PreferredSizeWidget {
+
+  final String title;
+
   const PLAYNIX_BAR({
     super.key,
+    required this.title,
   });
 
   @override
-  Widget build(BuildContext context) {
-    return Row(
-      children: [
-        Padding(
-          padding: EdgeInsets.all(16),
-          child: CircleAvatar(
-            backgroundColor: Colors.cyan[400],
+  Size get preferredSize => const Size.fromHeight(80);
 
-            child: Icon(Icons.movie, color: Colors.black),
+  @override
+  Widget build(BuildContext context) {
+    return AppBar(
+      backgroundColor: Colors.black,
+      elevation: 0,
+      titleSpacing: 0,
+      title: Row(
+        children: [
+          CircleAvatar(
+            backgroundColor: Colors.cyan[400],
+            child: const Icon(Icons.movie, color: Colors.black),
           ),
-        ),
-        SizedBox(width: 5),
-        Text(
-          "PLAY NIX",
-          style: TextStyle(
-            color: Colors.white,
-            fontSize: 30,
-            fontWeight: FontWeight.bold,
-            fontStyle: FontStyle.italic,
-            letterSpacing: 1.2,
+          const SizedBox(width: 10),
+          Text(
+            title, // 👈 dynamic title
+            style: const TextStyle(
+              color: Colors.white,
+              fontSize: 26,
+              fontWeight: FontWeight.bold,
+              fontStyle: FontStyle.italic,
+            ),
           ),
-        ),
-        Spacer(),
-        Container(
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: Colors.white12,
-          ),
-          child: IconButton(
+          const Spacer(),
+          IconButton(
             onPressed: () {},
-            icon: Icon(Icons.search, color: Colors.white, size: 40),
+            icon: const Icon(Icons.search, color: Colors.white),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

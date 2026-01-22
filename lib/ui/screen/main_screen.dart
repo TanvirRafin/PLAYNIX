@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:playnix/ui/bangla/bangla_main/bangla_main.dart';
+import 'package:playnix/ui/hollywood/hollywood_main/Hollywood_main.dart';
+import 'package:playnix/ui/screen/series_main/Series_main.dart';
 import 'package:playnix/ui/widget/category_movie/category.dart';
 import 'package:playnix/ui/widget/playnix_bar.dart';
 
@@ -19,7 +22,7 @@ class _mainscreenState extends State<mainscreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              PLAYNIX_BAR(),
+              PLAYNIX_BAR(title: 'Play Nix',),
               SizedBox(height: 10),
               Padding(
                 padding: EdgeInsets.only(left: 20),
@@ -53,17 +56,32 @@ class _mainscreenState extends State<mainscreen> {
                     childAspectRatio: 1.2,
                     crossAxisCount: 2,
                     children: [
-                      CategoryCard(
-                        title: 'BANGLA',
-                        imageUrl: 'assets/images/bangla.png',
+                      GestureDetector(
+                        onTap: (){
+                          Navigator.push(context, MaterialPageRoute(builder: (context)=>Banglamain()));
+                        },
+                        child: CategoryCard(
+                          title: 'BANGLA',
+                          imageUrl: 'assets/images/bangla.png',
+                        ),
                       ),
-                      CategoryCard(
-                        title: 'HOLLYWOOD',
-                        imageUrl: 'assets/images/hollywood.png',
+                      GestureDetector(
+                        onTap: (){
+                          Navigator.push(context, MaterialPageRoute(builder: (context)=>hollywoodmain()));
+                        },
+                        child: CategoryCard(
+                          title: 'HOLLYWOOD',
+                          imageUrl: 'assets/images/hollywood.png',
+                        ),
                       ),
-                      CategoryCard(
-                        title: 'SERIRS',
-                        imageUrl: 'assets/images/seris.png',
+                      GestureDetector(
+                        onTap: (){
+                          Navigator.push(context, MaterialPageRoute(builder: (context)=>SeriesMain()));
+                        },
+                        child: CategoryCard(
+                          title: 'SERIRS',
+                          imageUrl: 'assets/images/seris.png',
+                        ),
                       ),
                       CategoryCard(
                         title: 'LIVE TV',
